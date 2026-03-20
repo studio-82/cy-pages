@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#B8847A">
+  <title>Yummy Delights</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/components.css">
+</head>
+<body>
+  <!-- Layer 1: Pink tile background -->
+  <div id="tile-bg"></div>
+
+  <!-- Layer 2: WebGL viscous drops canvas (will be blurred via CSS) -->
+  <canvas id="drops-canvas"></canvas>
+
+  <!-- Layer 3: Frost overlay for extra diffusion -->
+  <div id="frost-overlay"></div>
+
+  <!-- Layer 4: Grain texture -->
+  <div id="grain-overlay"></div>
+
+  <!-- Layer 5: UI Content -->
+  <div id="app">
+
+    <!-- Step 1: Welcome -->
+    <div id="step-welcome" class="step active" data-step="welcome">
+      <div class="step-inner">
+        <p class="pre-title">exclusive access</p>
+        <h1 class="main-title">
+          <span class="title-word" style="--i:0">Yummy</span>
+          <span class="title-word" style="--i:1">Delights</span>
+        </h1>
+        <p class="tagline">a taste worth waiting for</p>
+        <div class="cta-wrap">
+          <button id="btn-waitlist" class="btn-primary pulse-glow" onclick="app.goToStep('email')">
+            <span>Get on the Waiting List</span>
+          </button>
+        </div>
+        <p class="hint-text">by invitation only</p>
+      </div>
+    </div>
+
+    <!-- Step 2: Email -->
+    <div id="step-email" class="step" data-step="email">
+      <div class="step-inner">
+        <button class="btn-back" onclick="app.goToStep('welcome')">&larr; back</button>
+        <h2 class="step-title">Where should I<br><em>come</em><br>find you?</h2>
+        <div class="input-group">
+          <input type="email" id="email-input" class="fancy-input" placeholder="your@email.com" autocomplete="email">
+          <div class="input-line"></div>
+        </div>
+        <button id="btn-email-next" class="btn-primary" onclick="app.submitEmail()">
+          <span>Continue</span>
+        </button>
+        <p class="fine-print">we keep it between us</p>
+      </div>
+    </div>
+
+    <!-- Step 3: Preference -->
+    <div id="step-preference" class="step" data-step="preference">
+      <div class="step-inner">
+        <button class="btn-back" onclick="app.goToStep('email')">&larr; back</button>
+        <h2 class="step-title">What gets you<br><em>excited</em>?</h2>
+        <p class="step-subtitle">choose your form</p>
+        <div class="pref-cards">
+          <button class="pref-card" data-pref="pre-tea" onclick="app.selectPreference('pre-tea')">
+            <div class="pref-icon">
+              <img src="assets/icon-pretea.png" width="80" height="80" alt="Pre-Tea">
+            </div>
+            <span class="pref-label">Pre-Tea</span>
+            <span class="pref-sub">liquid form</span>
+          </button>
+          <span class="pref-or">or</span>
+          <button class="pref-card" data-pref="milk-drops" onclick="app.selectPreference('milk-drops')">
+            <div class="pref-icon">
+              <img src="assets/icon-milkdrops.png" width="80" height="80" alt="Milk Drops">
+            </div>
+            <span class="pref-label">Milk Drops</span>
+            <span class="pref-sub">pill form</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 4: Thank you -->
+    <div id="step-thanks" class="step" data-step="thanks">
+      <div class="step-inner">
+        <h2 class="step-title">You're on<br>the <em>list</em></h2>
+        <p class="thanks-text">You'll be the first<br>to get a <em>taste</em></p>
+<button class="btn-back-home" onclick="app.reset()">back to start</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/drops.js"></script>
+  <script src="js/app.js"></script>
+  <script src="actions/join-waitlist.js"></script>
+</body>
+</html>
